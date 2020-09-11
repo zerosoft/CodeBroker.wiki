@@ -3,7 +3,9 @@ Welcome to the CodeBroker wiki!
 使用 doucker ELK [docker-elk](https://github.com/deviantony/docker-elk)
 
 修改配置logstash\pipeline\logstash.conf
-`input { 
+
+
+input { 
     tcp {
      port => 5602
       codec => json {
@@ -13,7 +15,7 @@ Welcome to the CodeBroker wiki!
     gelf {
        port => 12201
    }
-} ``
+} 
 filter{
    json{
       source => "message"
@@ -30,4 +32,3 @@ output {
 		password => "changeme"
 	}
 }
-`
